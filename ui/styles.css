@@ -1,0 +1,136 @@
+/* ============================================================
+   ui/styles.css — Netty AI
+   Cinematic dark theme: deep purple + gold accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --gold:        #F5A623;
+    --gold-dim:    rgba(245,166,35,0.18);
+    --gold-glow:   rgba(245,166,35,0.30);
+    --purple:      #7C3AED;
+    --purple-dim:  rgba(124,58,237,0.15);
+    --bg:          #080810;
+    --card:        rgba(255,255,255,0.04);
+    --border:      rgba(255,255,255,0.08);
+    --text:        rgba(255,255,255,0.90);
+    --muted:       rgba(255,255,255,0.38);
+    --font-h:      'Outfit', sans-serif;
+    --font-b:      'Space Grotesk', sans-serif;
+}
+
+/* ── App background ── */
+.stApp {
+    background: #080810 !important;
+    background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(124,58,237,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 30% at 90% 95%, rgba(245,166,35,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 35% 25% at 5% 80%, rgba(124,58,237,0.08) 0%, transparent 50%);
+}
+
+/* ── Hide Streamlit chrome ── */
+#MainMenu, footer, header { visibility: hidden; }
+.block-container { padding-top: 1rem !important; max-width: 880px !important; }
+
+/* ── Chat messages ── */
+.stChatMessage {
+    background: rgba(255,255,255,0.03) !important;
+    border: 1px solid rgba(255,255,255,0.07) !important;
+    border-radius: 18px !important;
+    padding: 16px 20px !important;
+    font-family: var(--font-b) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* User message — subtle gold tint */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    border-color: rgba(245,166,35,0.15) !important;
+    background: rgba(245,166,35,0.04) !important;
+}
+
+/* Assistant message — subtle purple tint */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+    border-color: rgba(124,58,237,0.20) !important;
+    background: rgba(124,58,237,0.05) !important;
+}
+
+[data-testid="stChatMessageContent"] p {
+    color: rgba(255,255,255,0.88) !important;
+    font-family: var(--font-b) !important;
+    font-size: 0.94rem !important;
+    line-height: 1.75 !important;
+}
+
+/* ── Chat input ── */
+.stChatInputContainer {
+    background: rgba(255,255,255,0.04) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 18px !important;
+}
+.stChatInputContainer:focus-within {
+    border-color: rgba(245,166,35,0.45) !important;
+    box-shadow: 0 0 0 3px rgba(245,166,35,0.08), 0 0 20px rgba(245,166,35,0.06) !important;
+}
+.stChatInputContainer textarea {
+    color: rgba(255,255,255,0.88) !important;
+    font-family: var(--font-b) !important;
+    font-size: 0.94rem !important;
+}
+.stChatInputContainer textarea::placeholder {
+    color: rgba(255,255,255,0.22) !important;
+}
+
+/* ── Buttons ── */
+.stButton > button {
+    background: rgba(124,58,237,0.12) !important;
+    border: 1px solid rgba(124,58,237,0.30) !important;
+    color: #A78BFA !important;
+    border-radius: 12px !important;
+    font-family: var(--font-b) !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    transition: all 0.2s !important;
+    letter-spacing: 0.01em !important;
+}
+.stButton > button:hover {
+    background: rgba(124,58,237,0.22) !important;
+    border-color: rgba(124,58,237,0.55) !important;
+    color: #C4B5FD !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.20) !important;
+}
+
+/* ── Text input ── */
+.stTextInput > div > div > input {
+    background: rgba(255,255,255,0.04) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 12px !important;
+    color: rgba(255,255,255,0.88) !important;
+    font-family: var(--font-b) !important;
+    font-size: 0.94rem !important;
+    padding: 10px 14px !important;
+}
+.stTextInput > div > div > input:focus {
+    border-color: rgba(245,166,35,0.50) !important;
+    box-shadow: 0 0 0 2px rgba(245,166,35,0.10) !important;
+}
+.stTextInput label {
+    color: rgba(255,255,255,0.55) !important;
+    font-family: var(--font-b) !important;
+    font-size: 0.82rem !important;
+}
+
+/* ── Divider ── */
+hr { border-color: rgba(255,255,255,0.06) !important; }
+
+/* ── Scrollbar ── */
+* { scrollbar-width: thin; scrollbar-color: rgba(124,58,237,0.3) transparent; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.3); border-radius: 2px; }
+
+/* ── Spinner ── */
+.stSpinner > div { border-top-color: var(--gold) !important; }
+
+/* ── Alert / error ── */
+.stAlert { border-radius: 14px !important; font-family: var(--font-b) !important; }
